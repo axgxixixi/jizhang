@@ -1,0 +1,22 @@
+<!--
+    前台服务通知的小图标。
+    通知栏小图标只取 alpha 通道，描边/填充色写白色即可（系统会统一着色）。
+    造型：一页账本——圆角方框 + 三条记录线。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:pathData="M5,2.75 L19,2.75 A2.25,2.25 0 0 1 21.25,5 L21.25,19 A2.25,2.25 0 0 1 19,21.25 L5,21.25 A2.25,2.25 0 0 1 2.75,19 L2.75,5 A2.25,2.25 0 0 1 5,2.75 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2" />
+
+    <path
+        android:pathData="M7,8 L17,8 M7,12 L17,12 M7,16 L13,16"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+</vector>

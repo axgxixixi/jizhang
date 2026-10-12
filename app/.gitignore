@@ -1,0 +1,4 @@
+# 构建产物
+/build
+# Android Studio「生成签名 APK」的默认输出目录
+/release

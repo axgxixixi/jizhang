@@ -1,0 +1,26 @@
+# ==== IDE ====
+.idea/
+*.iml
+
+# ==== Gradle / 构建产物 ====
+.gradle/
+.kotlin/
+build/
+
+# ==== 本地配置（含本机 SDK 路径等）====
+local.properties
+
+# ==== Native ====
+.externalNativeBuild/
+.cxx/
+/captures/
+
+# ==== 系统 ====
+.DS_Store
+Thumbs.db
+
+# ==== 签名密钥，绝不入库（务必在项目外另行备份，丢失后无法升级已发布应用）====
+jizhang
+*.jks
+*.keystore
+*.p12

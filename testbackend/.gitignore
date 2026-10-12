@@ -1,0 +1,27 @@
+# ==== 虚拟环境 ====
+.venv/
+venv/
+
+# ==== 真实配置（含密码），绝不入库 ====
+.env
+.env.*
+!.env.example
+
+# ==== Python ====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==== 测试覆盖率 ====
+.coverage
+htmlcov/
+
+# ==== 日志 ====
+logs/
+*.log
+
+# ==== 自动生成的密钥备份 ====
+.secret_key

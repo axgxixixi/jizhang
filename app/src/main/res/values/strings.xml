@@ -1,0 +1,4 @@
+<resources>
+    <!-- NLS 服务在系统「通知使用权」列表里显示的就是这个名字 -->
+    <string name="app_name">简记</string>
+</resources>
