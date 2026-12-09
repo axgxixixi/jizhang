@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自适应图标的背景：品牌图标的奶油底。
+
+  前景位图（mipmap-*/ic_launcher_foreground.webp）是**不透明**的整幅图形
+  （RGB、无 alpha，四角就是奶油色），所以这一层在桌面上其实完全被盖住。
+  这里只保留与图标四角一致的纯色，替换掉 Android Studio 模板留下的绿色网格
+  （40 多条 path，永远看不到）。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F6F1E4"
+        android:pathData="M0,0h108v108h-108z" />
+</vector>

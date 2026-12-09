@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      应用主题。界面由 Compose 绘制，这里只负责窗口背景与无 ActionBar；
+      深色模式下的同名主题见 values-night/themes.xml。
+    -->
+    <style name="Theme.Jianji" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+
+    <!--
+      启动主题，只挂在 MainActivity 上（onCreate 里立即切回 Theme.Jianji）。
+
+      windowBackground 固定为"启动页深色底 + 圆形品牌 logo"（见
+      drawable/splash_window_background，logo 尺寸与 Compose 启动页的 LogoSize
+      一致）：Android 12 以下没有系统启动屏 API，窗口第一帧就是这幅画面，与
+      Compose 的启动页无缝相接、冷启动全程不闪白、不出现无图形的纯色空窗。
+      Android 12+ 的系统启动屏（同色底 + 同款 logo）见 values-v31/themes.xml。
+
+      继承 Theme.Jianji（而非另起 parent）：日夜两套同名主题各自生效，
+      这里只覆盖与启动相关的项。
+    -->
+    <style name="Theme.Jianji.Splash" parent="@style/Theme.Jianji">
+        <item name="android:windowBackground">@drawable/splash_window_background</item>
+    </style>
+</resources>

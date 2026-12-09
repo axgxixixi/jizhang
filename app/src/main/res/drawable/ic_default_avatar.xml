@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  默认头像：嫩芽。
+
+  64×64 画布，一份矢量图适配所有显示尺寸（60/56/44/28dp 共用），不切位图。
+  浅绿底 + 两片叶子取自品牌主色，图形只用大面积色块，20dp 下仍可辨认。
+  显示时由容器裁成圆角方形或圆形，这里不预裁。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- 底色 -->
+    <path
+        android:fillColor="#EDF3E9"
+        android:pathData="M0,0h64v64h-64z" />
+
+    <!-- 茎 -->
+    <path
+        android:pathData="M32,53L32,29"
+        android:strokeColor="#45664E"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round" />
+
+    <!-- 左叶 -->
+    <path
+        android:fillColor="#45664E"
+        android:pathData="M31,36C31,26 24,20 13,20C13,30 20,36 31,36Z" />
+
+    <!-- 右叶 -->
+    <path
+        android:fillColor="#6E9478"
+        android:pathData="M33,29C33,21 40,16 51,16C51,24 44,29 33,29Z" />
+
+    <!-- 左叶叶脉 -->
+    <path
+        android:pathData="M30.5,35.5C25.5,31.7 21.9,27.9 19.9,23.9"
+        android:strokeColor="#EDF3E9"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.5" />
+</vector>

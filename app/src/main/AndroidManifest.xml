@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      前台服务与通知相关权限。逐条说明为什么需要：
+
+      - FOREGROUND_SERVICE：Android 9（API 28）起，任何前台服务都必须声明的通用权限；
+      - FOREGROUND_SERVICE_SPECIAL_USE：Android 14（API 34）起，前台服务必须声明类型，
+        并额外申请该类型对应的权限。通知监听保活没有更贴切的类型可选：
+        dataSync 语义不符，且在 Android 15 上有 6 小时运行上限，会让保活静默失效；
+      - POST_NOTIFICATIONS：Android 13（API 33）起通知需要用户运行时授权才能显示。
+        即使被拒绝，服务进入前台的状态不受影响，只是常驻通知不可见——
+        拒绝它绝不阻止自动记账，应用也不应反复骚扰用户。
+
+      注意：这三个权限都只是声明。通知访问（读取通知）仍然是系统设置里的特殊授权，
+      见 NotificationAccess，绝不因为前台服务而改变。
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+      云同步（可选功能）需要访问网络。默认不联网：只有用户在「我的 → 云同步」里
+      主动开启后才会发起请求，关闭后应用完全不访问网络。
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".JianjiApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Jianji">
+        <!--
+          MainActivity 挂启动主题（Theme.Jianji.Splash）：冷启动的窗口首帧
+          即"启动页深色 + 圆形 logo"（Android 12+ 由系统启动屏接管，见
+          values-v31/themes.xml），应用进来后在 onCreate 里立刻切回
+          Theme.Jianji——启动主题只服务于第一帧。
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Jianji.Splash"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          通知监听服务。
+
+          通知访问不是普通运行时权限：必须由用户在系统设置中手动授权，
+          应用内无法也不得自行授予。系统只有在用户授权后才会绑定本服务。
+
+          - android:permission 使用系统要求的 BIND_NOTIFICATION_LISTENER_SERVICE，
+            防止第三方应用直接绑定本服务；
+          - intent-filter 使用系统约定的 action，供系统设置页展示与绑定；
+          - exported=true 是系统绑定所必需的（受上面的 permission 保护）。
+
+          本服务**不进入前台**：没有 foregroundServiceType，也不会调用 startForeground——
+          常驻通知由下方的 KeepAliveService 独立负责（与 test 内核一致）。
+        -->
+        <service
+            android:name=".notification.JianjiNotificationListenerService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!--
+          独立保活前台服务：用一条常驻通知把进程保持在前台优先级，降低被系统内存回收 /
+          省电策略杀掉导致漏记的概率。
+
+          启动是**无条件且幂等**的（进程启动与回到前台各补一次，与 test 内核一致）：
+          即使监听服务未连接，它也照常运行——只承诺"进程在运行"，不冒充"还在监听"。
+
+          同样不注册开机广播（BOOT_COMPLETED 启动前台服务同样受后台限制），
+          交给 START_STICKY 与「回到前台时补一次启动」兜底。
+        -->
+        <service
+            android:name=".notification.KeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="保持进程在后台运行，确保支付通知不漏记" />
+        </service>
+    </application>
+
+</manifest>

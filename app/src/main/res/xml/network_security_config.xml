@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  网络安全配置：默认强制 TLS，只对云同步的后端主机放行明文 HTTP。
+
+  domain 列表必须与 ApiConfig.BASE_URL 的主机一致 —— 换地址时两处同步改，
+  否则明文请求会被系统直接拦截，表现是「网络连接失败」，和后端没起来一模一样，
+  很容易误判。targetSdk 28 起系统本身就默认禁止明文，所以漏配这一项等于云同步全线失败。
+
+  注意：云同步是**用户在应用内主动开启**的可选功能，与系统云备份无关
+  （系统备份在 backup_rules.xml / data_extraction_rules.xml 里仍被排除）。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- 云同步后端（开发机 / 自建服务） -->
+        <domain includeSubdomains="false">my.douliwanjia.top</domain>
+    </domain-config>
+</network-security-config>

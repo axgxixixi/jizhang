@@ -1,0 +1,14 @@
+<!-- 密码隐藏（划掉的闭眼）。取自登录注册设计稿的 pw-toggle 图标，1.8 描边 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M4,4 L20,20"
+        android:strokeColor="#FF2A2723" android:strokeWidth="1.8"
+        android:strokeLineCap="round"/>
+    <path android:pathData="M10.6,6.1 A9.8,9.8 0 0 1 12,6 C18,6 21.5,12 21.5,12 A17.6,17.6 0 0 1 18.5,15.5 M6.6,6.9 A16.9,16.9 0 0 0 2.5,12 C2.5,12 6,18 12,18 C13.2,18 14.3,17.7 15.3,17.3"
+        android:strokeColor="#FF2A2723" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M9.9,9.9 A3,3 0 0 0 14.1,14.1"
+        android:strokeColor="#FF2A2723" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      启动窗口背景色：与 Compose 主题的 background 保持一致（浅色为暖白 Paper，
+      深色见 values-night/colors.xml），避免冷启动时出现白色闪屏。
+    -->
+    <color name="window_background">#FFF5F5F0</color>
+
+    <!--
+      启动页底色（固定深色，不随日夜切换）：微暖的近黑，与品牌图标的奶油底色
+      同色温。应用内启动页、系统启动屏（Android 12+）与冷启动窗口背景三处
+      完全同色，启动全程不出现任何跳色。见 themes.xml 的 Theme.Jianji.Splash。
+    -->
+    <color name="splash_background">#FF12100D</color>
+</resources>

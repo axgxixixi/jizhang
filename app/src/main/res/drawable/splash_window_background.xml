@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  启动窗口的整幅画面：启动页深色底 + 居中的圆形品牌 logo。
+
+  这张 layer-list 里的 [splash_logo] 是"窗口 1:1 绘制"那份：240dp 画布、
+  中央 112dp 内容（见 drawable-各密度/splash_logo），与 Compose 启动页的
+  LogoSize（112dp，见 SplashGate）一致——启动窗口换成应用内启动页的那一刻，
+  logo 的位置、尺寸、形状都不变，只是呼吸动画开始。
+
+  Android 12 以下没有系统启动屏 API：启动窗口的第一帧就是这张图（冷启动全程
+  不闪白、不出现无图形的纯色空窗）。
+
+  Android 12+ 由系统启动屏接管（见 values-v31/themes.xml）：系统会把这张图
+  放大显示（实机实测画布约 284.8dp），所以那一份放在 drawable-各密度-v31/ 下
+  并覆盖同名资源，内容占比缩小到 39.3% 做抵消——两套系统上的最终显示尺寸
+  一致，都是 112dp。改 logo 尺寸要同时重新生成两套图。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 铺满整屏的启动页深色底 -->
+    <item android:drawable="@color/splash_background" />
+    <!-- 居中的圆形 logo：保持图片固有尺寸（240dp 画布），只居中不拉伸 -->
+    <item
+        android:drawable="@drawable/splash_logo"
+        android:gravity="center" />
+</layer-list>

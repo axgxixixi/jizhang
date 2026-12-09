@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自适应图标（API 26+）。
+
+  前景用品牌位图（108dp 画布、不透明整幅图形），背景只是被它完全盖住的奶油底。
+  没有 <monochrome>：品牌素材是彩色位图、没有可用的单色版本——把不透明位图
+  塞进 monochrome 会被系统整体染成一个色块，宁可不参与主题图标（系统会回落到
+  当前这份普通自适应图标）。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>

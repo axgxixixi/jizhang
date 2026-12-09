@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Android 12+ 的系统启动屏（SplashScreen API）。
+
+      系统启动屏在 Android 12+ 是**强制**的：应用无法关闭它，只能配置内容。
+      这里把它配置成「只有纯色底、没有图标」——图标位指向一张全透明图
+      （drawable/splash_icon_transparent），于是视觉上系统的启动屏不存在，
+      底色直接衔接到应用内的启动动画。
+
+      为什么不让系统画 logo：系统启动屏的图标与应用内动画的 logo 是两张不同的
+      图片（系统会对它做放大显示），交接的那一帧会有像素级差异，表现为
+      「图标闪一下」。去掉系统图标后，logo 从头到尾只由应用自己的
+      SplashGate 绘制（与窗口背景同一张图），不再有交接。
+
+      - windowSplashScreenBackground：启动页深色底，与应用内首帧、窗口背景同色；
+      - windowSplashScreenAnimatedIcon：全透明图（抹掉系统图标）；
+      - windowSplashScreenIconBackgroundColor：不设——没有图标就不需要垫底色。
+
+      **windowBackground 必须一起设**（这是消除"呼吸前黑闪"的关键）：
+      系统启动屏在应用首帧绘制时退场，此后到 Compose 首帧画出之间，窗口背景由
+      `android:windowBackground` 决定。本主题原先没设这一项，于是回落到父主题
+      Theme.Jianji 的 `window_background`（深色模式下是近黑 #141613、且没有 logo）——
+      这段空窗就是"呼吸前闪一下黑屏"的来源（浅色模式更糟：闪的是暖白）。
+      设为 splash_window_background（深色底 + 1:1 的 112dp logo）后，系统启动屏退场
+      后的窗口画面是「深色底 + logo」，与 Compose 首帧完全一致，无缝衔接。
+
+      启动全程的可见顺序：系统纯色底 → 窗口背景（深色底 + logo）→
+      Compose 幕布（同色同图，开始呼吸）→ 圆形揭示到首页。全程无跳色、无闪屏。
+    -->
+    <style name="Theme.Jianji.Splash" parent="@style/Theme.Jianji">
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <!-- 抹掉系统启动屏的图标：全透明图（见 drawable/splash_icon_transparent.xml） -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon_transparent</item>
+        <!--
+          系统启动屏退场后、Compose 首帧画出前的窗口画面。
+          与 splash_window_background.xml 同一份（深色底 + 居中 112dp 圆形 logo），
+          注意这里用的是**普通目录**那份 1:1 图（不是 v31 那份缩小过内容占比的）。
+        -->
+        <item name="android:windowBackground">@drawable/splash_window_background</item>
+    </style>
+</resources>

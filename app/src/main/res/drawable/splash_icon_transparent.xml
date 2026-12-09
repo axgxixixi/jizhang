@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  系统启动屏的「隐形图标」：一张完全透明的 1×1 矢量图。
+
+  Android 12+ 的系统启动屏是**强制**的，应用无法关闭它，只能配置内容。
+  项目希望启动时看不到系统的图标动画（它与应用内动画的 logo 是两张不同的图，
+  交接时会闪一下），于是把 windowSplashScreenAnimatedIcon 指向这张透明图：
+  系统启动屏只剩纯色底（windowSplashScreenBackground），没有图标——
+  视觉上「系统的启动屏不存在」，底色直接衔接到应用内的呼吸动画。
+
+  为什么用 1×1 而不是 0×0：系统可能拒绝 0 尺寸的 drawable，1×1 最稳。
+  透明色 #00000000 配合默认的缩放模式，绘制出来就是「什么都没画」。
+
+  注意：这张图**只在 values-v31/themes.xml 的系统启动屏上生效**；
+  窗口背景（splash_window_background）与 Compose 幕布仍然画真实的 logo，
+  所以启动时用户依然会看到品牌图标，只是它完全由应用自己控制。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="1dp"
+    android:height="1dp"
+    android:viewportWidth="1"
+    android:viewportHeight="1">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M0,0 L1,0 L1,1 L0,1 Z" />
+</vector>

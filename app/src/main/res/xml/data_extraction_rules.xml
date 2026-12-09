@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  Android 12+ 的数据提取规则。
+
+  隐私立场：账单数据库与偏好设置**不参与云备份**，
+  保证「账单只保存在本机、不上传」的承诺对系统级自动备份同样成立。
+
+  设备间迁移（device-transfer，换机时经数据线/局域网直连，不经过服务器）保持默认，
+  这样换手机时账单可以随设备一起带走。
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- 账单数据库（Room / SQLite） -->
+        <exclude domain="database" path="." />
+        <!-- 传统 SharedPreferences -->
+        <exclude domain="sharedpref" path="." />
+        <!-- DataStore 偏好（预算设置等） -->
+        <exclude domain="file" path="datastore" />
+    </cloud-backup>
+</data-extraction-rules>
